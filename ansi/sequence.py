@@ -23,22 +23,27 @@ def sequence(letter: str, fields: int = 1,
              default: Optional[List[Union[int, str, "Graphic"]]] = None) -> SequenceGenerator:
     """Create a function that creates escape sequences."""
 
-    def _sequence(*values: Union[int, str, "Graphic"]) -> str:
-        if len(values) == 0:
-            return ''
-        output = list(values)
-        if fields >= 0 and len(output) > fields:
-            raise ValueError('Invalid number of fields, got %d expected %d' %
-                             (len(output), fields))
-
-        if default is not None:
-            output = output + default[-(fields - len(output)):]
-
-        return ''.join([
-            CSI,
-            ';'.join(map(str, output)),
-            letter,
-        ])
+    def _sequence(*values: Union[int, str, 'Graphic']) ->str:
+        """TODO: Implement this function"""
+        # Convert all values to strings
+        str_values = [str(v) for v in values]
+    
+        # If we have fewer values than expected fields, pad with defaults
+        if len(str_values) < fields:
+            if default:
+                # Use default values to fill missing fields
+                for i in range(len(str_values), fields):
+                    if i < len(default):
+                        str_values.append(str(default[i]))
+                    else:
+                        str_values.append('')
+            else:
+                # Pad with empty strings if no default provided
+                str_values.extend([''] * (fields - len(str_values)))
+    
+        # Join values with semicolons and create the escape sequence
+        params = ';'.join(str_values)
+        return CSI + params + letter
 
     return _sequence
 
