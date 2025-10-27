@@ -38,7 +38,7 @@ def rgb_reduce(r: int, g: int, b: int, mode: int = 8) -> str:
     return sequence('m')(str(30 + matches[0][1]))
 
 
-def rgb8(r: int, g: int, b: int) -> str:
+def rgb8(r: int, g: int, b: int) ->str:
     """
     Convert an RGB colour to 8 colour ANSI graphics.
 
